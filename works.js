@@ -6,8 +6,8 @@
    5. 本機影片：改填 file:"路徑.mp4", poster:"封面.jpg"；橫式影片加 wide:true */
 const SITE={
   name:"nini",
-  tag:"Quiet visuals and motion for small brands.",
-  sub:"(把品牌日常，剪成有呼吸感的畫面)",
+  tag:"Make content work for your brand.",
+  sub:"( 讓每一次內容產出，都成為品牌的一部分 )",
   about:"台中的動態剪輯與平面設計。幫中小品牌做社群視覺，從企劃到後製，少量拍攝可加購。（請換成你的自我介紹）",
   city:"Taichung", year:"2026",
   email:"niniworks0@gmail.com",
