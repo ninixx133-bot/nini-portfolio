@@ -30,12 +30,12 @@ h1,h2,h3,p{margin:0}img,video{display:block;width:100%;height:100%;object-fit:co
 .gr{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:56px 56px}
 .grn{position:absolute;inset:0}
 .hv{height:88svh;min-height:500px;margin-top:-54px;display:flex;align-items:flex-end}
-.hv h1{position:relative;z-index:2;mix-blend-mode:difference;color:#fff;font-size:clamp(70px,22vw,340px);letter-spacing:-.07em;line-height:.85;padding:0 2vw 2vw;font-weight:300}
+.hv h1{position:relative;z-index:2;mix-blend-mode:difference;width:100%;padding:0 2vw 2vw;line-height:0}.hv h1 img{width:100%;height:auto;object-fit:contain}
+#logo{display:block}.hh #logo img{width:auto;height:20px}.lab img{width:auto;height:13px;display:inline-block}
 .c1,.c2{position:absolute;z-index:2;font-size:11px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}.c1{left:24px;top:84px}.c2{right:24px;bottom:24px;text-align:right}
-.lab{position:absolute;z-index:2;right:9%;top:42%;background:#f7f7f4;color:#111;padding:7px 22px;font-size:13px;letter-spacing:.24em;transform:rotate(-2.5deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.lab{position:absolute;z-index:2;right:9%;top:42%;background:#f7f7f4;color:#111;padding:10px 24px;line-height:0;transform:rotate(-2.5deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .tag{max-width:780px;padding:48px 24px 34px;font-size:clamp(20px,3vw,34px);line-height:1.35}.tag span{font:500 .8em var(--hand);color:var(--mut);margin-left:6px}
-.cr{overflow:hidden;padding:10px 0 50px}.trk{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}.trk>div{height:clamp(260px,34vw,400px);aspect-ratio:3/4;flex:none}
-@keyframes mq{to{transform:translateX(-50%)}}
+.cr{overflow-x:auto;scrollbar-width:none;padding:10px 0 50px}.cr::-webkit-scrollbar{display:none}.trk{display:flex;gap:12px;width:max-content}.trk>div{height:clamp(260px,34vw,400px);aspect-ratio:3/4;flex:none}
 h2.k,.sx h3{font-size:12px;font-weight:400;padding:0 24px 12px;color:var(--mut);letter-spacing:.16em;text-transform:uppercase}
 .wl a{display:grid;grid-template-columns:50px 1.2fr 1.5fr 70px;gap:12px;padding:26px 24px;border-top:1px solid var(--ln);align-items:baseline;transition:background .3s,color .3s}
 .wl a:last-child{border-bottom:1px solid var(--ln)}.wl a:hover{background:var(--fg);color:var(--bg)}
@@ -87,7 +87,7 @@ const ph=i=>{const p=PAL[i%PAL.length];return `<div class="pf" style="--a:${p[0]
 const fb=(el,i)=>{el.outerHTML=ph(i)};
 const im=(s,i,alt='')=>s?`<img src="${s}" alt="${alt}" loading="lazy" onerror="fb(this,${i})">`:ph(i);
 /* site text */
-$('#logo').innerHTML=`<b>{ ${SITE.name} }</b>`;$('#h1').textContent=`{ ${SITE.name} }`;$('#lab').textContent=SITE.name.toUpperCase();
+$('#logo').innerHTML=`<img src="logo/nini-logo-white.svg" alt="${SITE.name}">`;$('#h1').innerHTML=`<img src="logo/nini-logo-white.svg" alt="${SITE.name}">`;$('#lab').innerHTML='<img src="logo/nini-logo-black.svg" alt="">';
 $('#c2').innerHTML=`${SITE.city}<br>${SITE.year}`;$('#tag').innerHTML=`${SITE.tag}<span>${SITE.sub}</span>`;$('#about').textContent=SITE.about;
 $('#cp').textContent=`© ${SITE.name} ${SITE.year}`;
 $('#ct').innerHTML=[["Instagram 私訊",SITE.ig],["LINE",SITE.line],["Email","mailto:"+SITE.email],["Threads",SITE.threads]].map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('');
@@ -99,6 +99,14 @@ const pv=$('#pv');
 $('#wl').addEventListener('pointerover',e=>{const a=e.target.closest('[data-i]');if(a){pv.innerHTML=im(WORKS[+a.dataset.i].cover,+a.dataset.i*2+2);pv.classList.add('on')}});
 $('#wl').addEventListener('pointerleave',()=>pv.classList.remove('on'));
 addEventListener('pointermove',e=>{pv.style.left=e.clientX+'px';pv.style.top=e.clientY+'px'},{passive:true});
+/* marquee: JS-driven (no CSS animation to stall); swipe/drag works, auto-scroll pauses on touch/hover */
+(function(){const c=document.querySelector('.cr'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let pos=0,last=performance.now(),hold=0,tm;
+ const half=()=>$('#trk').scrollWidth/2;
+ const stop=ms=>{hold=1;clearTimeout(tm);if(ms)tm=setTimeout(()=>hold=0,ms)};
+ c.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')stop()});c.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')hold=0});
+ ['touchstart','wheel','pointerdown'].forEach(n=>c.addEventListener(n,()=>stop(2500),{passive:true}));
+ c.addEventListener('scroll',()=>{if(Math.abs(c.scrollLeft-pos)>2)pos=c.scrollLeft;const h=half();if(h&&pos>=h){pos-=h;c.scrollLeft=pos}else if(h&&hold&&c.scrollLeft<1){pos=h-1;c.scrollLeft=pos}},{passive:true});
+ (function tick(t){const dt=Math.min(64,t-last);last=t;const h=half();if(!hold&&!calm&&h){pos+=dt*.045;if(pos>=h)pos-=h;c.scrollLeft=pos}requestAnimationFrame(tick)})(last)})();
 /* hero carousel: videos crossfade; missing files fall back to the animated colors */
 (function(){const box=$('#reel'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let n=0,t;
  const vs=HERO.map(h=>{const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'metadata',poster:h.poster||'',src:h.src,className:'rv'});v.dataset.ok=1;v.onerror=()=>v.dataset.ok=0;v.onended=()=>go(n+1);box.append(v);return v});
