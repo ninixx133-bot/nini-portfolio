@@ -15,11 +15,11 @@ const SITE={
   threads:"https://threads.net/@你的帳號",
   line:"https://line.me/ti/p/你的LINE_ID"
 };
-/* 首頁輪播影片：建議 3–5 支，每支 5–8 秒，1080p 以下，每支 3–5MB，靜音 */
+/* 首頁輪播影片（title 會顯示在首頁左下角）：建議 3–5 支，每支 5–8 秒，1080p 以下，每支 3–5MB，靜音 */
 const HERO=[
-  {src:"assets/hero/01.mp4",poster:"assets/hero/01.jpg"},
-  {src:"assets/hero/02.mp4",poster:"assets/hero/02.jpg"},
-  {src:"assets/hero/03.mp4",poster:"assets/hero/03.jpg"}
+  {src:"assets/hero/01.mp4",poster:"assets/hero/01.jpg",title:"影片標題 01"},
+  {src:"assets/hero/02.mp4",poster:"assets/hero/02.jpg",title:"影片標題 02"},
+  {src:"assets/hero/03.mp4",poster:"assets/hero/03.jpg",title:"影片標題 03"}
 ];
 const WORKS=[
 {id:"mybra",title:"MyBra 內衣品牌",desc:"動態與平面視覺、季度專案",year:"20XX",
